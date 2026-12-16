@@ -27,6 +27,7 @@ body{margin:0;background:#0E0E0C}
 <style>[data-picture-slot]{overflow:hidden}</style>
 </head>
 <body>
+<aside role="note" aria-label="Status strony" style="background:#201F1B;color:#F2EFE7;border-bottom:1px solid #45433D;padding:12px 20px;text-align:center;font:14px/1.5 system-ui,sans-serif">Wersja demonstracyjna — treści i materiały w przygotowaniu.</aside>
 <div id="pirx-root"></div>
 <template id="pirx-tpl">
 
@@ -65,7 +66,7 @@ body{margin:0;background:#0E0E0C}
     <template data-if="{{notSent}}">
       <div style="display: flex; flex-direction: column; gap: 8px">
         <h1 style="margin: 0; font-size: clamp(24px, 2.6vw, 30px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">Dołącz do inicjatywy</h1>
-        <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #A29E94">Zostaw swoje dane, a w ciągu 2 tygodni odezwiemy się i razem ustalimy, od czego zaczniesz.</p>
+        <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #A29E94">To prototyp formularza. Wpisane dane nie są wysyłane ani zapisywane. Użyj przykładowych danych, aby zobaczyć jego działanie.</p>
       </div>
 
       <div class="pirx-form-card" style="background: #201F1B; border: 1px solid #45433D; box-shadow: 0 24px 60px rgba(0,0,0,0.45); border-radius: 20px; padding: clamp(22px, 4vw, 36px); display: flex; flex-direction: column; gap: 20px">
@@ -136,15 +137,15 @@ body{margin:0;background:#0E0E0C}
           <textarea id="f-msg" class="pirx-field" rows="6" style="resize: vertical; line-height: 1.55" data-default-value="{{message}}"></textarea>
         </div>
 
-        <button type="button" data-on-click="{{send}}" style="align-self: flex-start; cursor: pointer; font: inherit; border: 0; background: {{accent}}; color: #0E0E0C; font-weight: 600; font-size: 17px; padding: 16px 30px; border-radius: 999px">Wyślij zgłoszenie</button>
+        <button type="button" data-on-click="{{send}}" style="align-self: flex-start; cursor: pointer; font: inherit; border: 0; background: {{accent}}; color: #0E0E0C; font-weight: 600; font-size: 17px; padding: 16px 30px; border-radius: 999px">Zobacz przykładowe potwierdzenie</button>
       </div>
     </template>
 
     <template data-if="{{sent}}">
       <div style="display: flex; flex-direction: column; gap: 18px; padding-top: 40px">
         <div style="width: 56px; height: 56px; border-radius: 50%; background: {{accent}}; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7" fill="none" stroke="#0E0E0C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
-        <h1 style="margin: 0; font-size: clamp(34px, 4.6vw, 52px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Witaj na pokładzie!</h1>
-        <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #D6D2C8">Dzięki za zgłoszenie. Ktoś z zespołu gałęzi odezwie się do ciebie w ciągu 2 tygodni.</p>
+        <h1 style="margin: 0; font-size: clamp(34px, 4.6vw, 52px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Przykładowe potwierdzenie</h1>
+        <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #D6D2C8">To tylko podgląd potwierdzenia. Żadne zgłoszenie nie zostało wysłane, a wpisane dane nie zostały zapisane.</p>
         <a href="drzewo-inicjatyw.html" style="align-self: flex-start; text-decoration: none; border: 1.5px solid #5A574F; color: #F2EFE7; font-weight: 600; font-size: 16px; padding: 14px 26px; border-radius: 999px">Wróć do drzewa inicjatyw</a>
       </div>
     </template>
