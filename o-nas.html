@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pirx — o nas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E0E0C}
+a{color:inherit}a:hover{opacity:.75}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+[id]{scroll-margin-top:76px}
+/* NAV */
+.pirx-links a,.pirx-menu a,.pirx-burger,nav>a{color:#F2EFE7;text-decoration:none}
+.pirx-links{gap:4px !important;align-items:center}
+.pirx-links a{display:inline-flex;align-items:center;cursor:pointer;padding:10px 16px !important;border-radius:999px;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.pirx-links a:hover,.pirx-links a:focus-visible{opacity:1 !important;background:rgba(127,180,232,.16) !important;color:#FFFFFF !important;outline:none}
+.pirx-links a[href$="Test.dc.html"]{margin-left:12px;padding:8px 18px !important}
+.pirx-links a[href$="Test.dc.html"]:hover{border-color:#7FB4E8 !important}
+.pirx-menu>a{transition:color .2s ease}.pirx-menu>a:hover{opacity:1 !important;color:#8FB0E6}
+.pirx-burger{display:none}
+@media (max-width: 760px){.pirx-links{display:none !important}.pirx-burger{display:flex !important}}
+@media (min-width: 761px){.pirx-menu{display:none !important}}
+</style>
+<style>[data-picture-slot]{overflow:hidden}</style>
+</head>
+<body>
+<div id="pirx-root"></div>
+<template id="pirx-tpl">
+
+<div id="top" style="font-family: 'Inter Tight', system-ui, sans-serif; background: #0E0E0C; color: #F2EFE7; width: 100%">
+
+  <div style="position: sticky; top: 0; z-index: 50; width: 100%; background: #0E0E0C; color: #F2EFE7; border-bottom: 1px solid #2A2925">
+  <nav style="max-width: 1240px; margin: 0 auto; padding: 12px clamp(20px, 5vw, 32px); display: flex; flex-wrap: wrap; gap: 0 32px; align-items: center; justify-content: space-between">
+    <a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none">
+      <svg width="26" height="34" viewBox="0 0 26 34" aria-hidden="true"><path d="M14 2 H8.5 A8 8 0 0 0 8.5 18 H14 Z" fill="#F2EFE7"></path><rect x="12.5" y="2" width="12" height="2.6" fill="#F2EFE7"></rect><rect x="12.5" y="2" width="2.6" height="30" fill="#F2EFE7"></rect><rect x="20" y="2" width="2.6" height="30" fill="#F2EFE7"></rect></svg>
+      <span style="font-weight: 800; font-size: 22px; letter-spacing: 0.14em">PIRX</span>
+    </a>
+    <div class="pirx-links" style="display: flex; gap: 28px; font-size: 15px; font-weight: 500; white-space: nowrap">
+      <a href="index.html#manifest" style="text-decoration: none; padding: 12px 0">Manifest</a>
+      <a href="drzewo-inicjatyw.html" style="text-decoration: none; padding: 12px 0">Drzewo inicjatyw</a>
+      <a href="o-nas.html" style="text-decoration: none; padding: 12px 0; background: rgba(127,180,232,.16); color: #FFFFFF; border-radius: 999px; " aria-current="page">Pirx i załoga</a>
+      <a href="#kontakt" style="text-decoration: none; padding: 12px 0; ">Kontakt</a>
+      <a href="test.html" style="text-decoration: none; align-self: center; background: transparent; color: #F2EFE7; border: 1.5px solid #5A574F; font-weight: 600; padding: 8px 18px; border-radius: 999px">Test</a>
+    </div>
+    <button class="pirx-burger" data-on-click="{{toggleMenu}}" aria-label="{{menuLabel}}" aria-expanded="{{menuOpen}}" style="width: 44px; height: 44px; border: 1px solid #34322D; border-radius: 12px; background: transparent; color: #F2EFE7; cursor: pointer; align-items: center; justify-content: center; padding: 0">
+      <template data-if="{{menuOpen}}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3 L15 15 M15 3 L3 15" fill="none" stroke="#F2EFE7" stroke-width="1.8" stroke-linecap="round"></path></svg></template>
+      <template data-if="{{menuClosed}}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5 H16 M2 9 H16 M2 13 H16" fill="none" stroke="#F2EFE7" stroke-width="1.8" stroke-linecap="round"></path></svg></template>
+    </button>
+  </nav>
+  <template data-if="{{menuOpen}}">
+    <div class="pirx-menu" style="border-top: 1px solid #2A2925; padding: 8px clamp(20px, 5vw, 32px) 20px; display: flex; flex-direction: column">
+      <a href="index.html#manifest" data-on-click="{{closeMenu}}" style="text-decoration: none; padding: 14px 0; font-size: 22px; font-weight: 600; border-bottom: 1px solid #2A2925">Manifest</a>
+      <a href="drzewo-inicjatyw.html" data-on-click="{{closeMenu}}" style="text-decoration: none; padding: 14px 0; font-size: 22px; font-weight: 600; border-bottom: 1px solid #2A2925">Drzewo inicjatyw</a>
+      <a href="o-nas.html" data-on-click="{{closeMenu}}" style="text-decoration: none; padding: 14px 0; font-size: 22px; font-weight: 600; border-bottom: 1px solid #2A2925">Pirx i załoga</a>
+      <a href="#kontakt" data-on-click="{{closeMenu}}" style="text-decoration: none; padding: 14px 0; font-size: 22px; font-weight: 600; border-bottom: 1px solid #2A2925">Kontakt</a>
+      <a href="test.html" style="text-decoration: none; margin-top: 16px; align-self: flex-start; background: transparent; color: #F2EFE7; border: 1.5px solid #5A574F; font-size: 18px; font-weight: 600; padding: 11px 22px; border-radius: 999px">Test: jak mocno wciąga cię ekran? →</a>
+    </div>
+  </template>
+</div>
+
+
+  <!-- HERO -->
+  <section style="max-width: 1240px; margin: 0 auto; padding: 72px clamp(20px, 5vw, 32px) 88px; display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: center">
+    <div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 22px">
+      <h1 style="margin: 0; font-size: 32px; line-height: 1.4; font-weight: 400; letter-spacing: 0.005em">„Wierzymy, że metoda harcerska pozostaje aktualna, lecz zmieniająca się rzeczywistość wymaga od nas poszukiwania nowych rozwiązań programowych.”</h1>
+      <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #A29E94; max-width: 560px">Pirx to grupa instruktorów, których łączy przekonanie, że przemiany technologiczne stawiają przed harcerstwem nowe wyzwania wychowawcze.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
+        <a href="#dlaczego" style="text-decoration: none; background: {{accent}}; color: #0E0E0C; font-weight: 600; font-size: 16px; padding: 15px 26px; border-radius: 999px">Dlaczego Pirx?</a>
+        <a href="#historia" style="text-decoration: none; border: 1.5px solid #5A574F; color: #F2EFE7; font-weight: 600; font-size: 16px; padding: 14px 26px; border-radius: 999px">Skąd się wzięliśmy</a>
+      </div>
+    </div>
+    <svg viewBox="0 0 520 460" style="flex: 1 1 380px; width: 100%; max-width: 560px; height: auto; overflow: visible" role="img" aria-label="Logo Pirx na orbicie">
+      <g fill="#5A574F"><circle cx="48" cy="60" r="1.6"></circle><circle cx="470" cy="40" r="1.2"></circle><circle cx="500" cy="300" r="1.6"></circle><circle cx="22" cy="340" r="1.2"></circle><circle cx="410" cy="420" r="1.4"></circle><circle cx="120" cy="430" r="1"></circle><circle cx="300" cy="18" r="1.2"></circle></g>
+      <g transform="rotate(-16 260 215)">
+        <ellipse cx="260" cy="215" rx="245" ry="84" fill="none" stroke="#34322D" stroke-width="1"></ellipse>
+        <ellipse cx="260" cy="215" rx="190" ry="62" fill="none" stroke="#34322D" stroke-width="1" stroke-dasharray="3 6"></ellipse>
+        <ellipse cx="260" cy="215" rx="245" ry="84" fill="none" stroke="{{accent}}" stroke-width="1.5" stroke-dasharray="60 1500" opacity="0.8"><animate attributeName="stroke-dashoffset" from="0" to="-1080" dur="16s" repeatCount="indefinite"></animate></ellipse>
+        <g>
+          <path d="M-12 -5 L5 -5 C10 -5 15 -2 17 0 C15 2 10 5 5 5 L-12 5 Z" fill="#F2EFE7"></path>
+          <circle cx="4" cy="0" r="2.2" fill="#0E0E0C"></circle>
+          <path d="M-9 -5 L-14 -11 L-4 -5 Z M-9 5 L-14 11 L-4 5 Z" fill="#F2EFE7"></path>
+          <path d="M-12 -3 L-21 0 L-12 3 Z" fill="{{accent}}"></path>
+          <animateMotion dur="16s" repeatCount="indefinite" rotate="auto" path="M505 215 A245 84 0 1 1 15 215 A245 84 0 1 1 505 215"></animateMotion>
+        </g>
+      </g>
+      <g transform="translate(195 70) scale(5)">
+        <path d="M14 2 H8.5 A8 8 0 0 0 8.5 18 H14 Z" fill="#F2EFE7"></path><rect x="12.5" y="2" width="12" height="2.6" fill="#F2EFE7"></rect><rect x="12.5" y="2" width="2.6" height="30" fill="#F2EFE7"></rect><rect x="20" y="2" width="2.6" height="30" fill="#F2EFE7"></rect>
+      </g>
+      <text x="260" y="300" text-anchor="middle" fill="#F2EFE7" style="font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 800; font-size: 64px; letter-spacing: 0.22em">PIRX</text>
+    </svg>
+  </section>
+
+  <!-- HISTORIA / ROZWINIĘCIE -->
+  <section id="historia" style="border-top: 1px solid #2A2925">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 96px clamp(20px, 5vw, 32px); display: flex; flex-wrap: wrap; gap: 32px 64px">
+      <div style="flex: 1 1 280px; max-width: 360px; display: flex; flex-direction: column; gap: 14px">
+        
+        <h2 style="margin: 0; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em">Zaczynamy od siebie</h2>
+        <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A29E94">Skąd wziął się Pirx — w trzech punktach.</p>
+      </div>
+      <div style="flex: 2 1 520px; display: flex; flex-direction: column">
+        <template data-for="{{story}}" data-as="s">
+          <div style="display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 22px 0; border-top: 1px solid #2A2925">
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: {{accent}}; padding-top: 4px">{{s.no}}</span>
+            <p style="margin: 0; font-size: 17px; line-height: 1.65; color: #D6D2C8">{{s.text}}</p>
+          </div>
+        </template>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENCYKLIKA -->
+  <section id="encyklika" style="border-top: 1px solid #2A2925">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 104px clamp(20px, 5vw, 32px); display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: flex-start">
+      <figure style="flex: 1 1 300px; max-width: 420px; margin: 0; display: flex; flex-direction: column; gap: 12px">
+        <div data-picture-slot style="aspect-ratio: 4 / 5; background: #1F1E1B; border: 1px solid #34322D; border-radius: 4px; display: flex; align-items: flex-end; padding: 20px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 1.5; color: #A29E94">Zdjęcie papieża Leona XIV<br>(z prawami do publikacji)</div>
+        <figcaption style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5A574F">Fot. [źródło zdjęcia]</figcaption>
+      </figure>
+      <div style="flex: 2 1 480px; display: flex; flex-direction: column; gap: 22px">
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: {{accent}}">ENCYKLIKA LEONA XIV</div>
+        <h2 style="margin: 0; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em">Magnifica humanitas</h2>
+        <p style="margin: 0; font-size: clamp(18px, 1.8vw, 21px); line-height: 1.45; color: #D6D2C8">„Wspaniałe człowieczeństwo” — o trosce o osobę ludzką w dobie sztucznej inteligencji. Pierwsza encyklika Leona XIV, podpisana 15 maja 2026 r., w 135. rocznicę „Rerum novarum”.</p>
+        <p style="margin: 0; font-size: 17px; line-height: 1.65; color: #A29E94">Ponad sto lat temu Leon XIII odpowiadał na rewolucję przemysłową. Leon XIV odpowiada na rewolucję cyfrową. Nie odrzuca techniki, ale przypomina, że sztuczna inteligencja nigdy nie jest neutralna — odzwierciedla wartości tych, którzy ją tworzą i kontrolują — i musi służyć człowiekowi, a nie władzy nad nim.</p>
+        <div style="display: flex; flex-direction: column; border-top: 1px solid #2A2925">
+          <div style="display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px solid #2A2925"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: {{accent}}; padding-top: 3px">01</span><span style="font-size: 16px; line-height: 1.6; color: #D6D2C8"><b style="color: #F2EFE7">„Rozbroić” sztuczną inteligencję</b> — uwolnić ją od logiki dominacji, wykluczenia i wojny.</span></div>
+          <div style="display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px solid #2A2925"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: {{accent}}; padding-top: 3px">02</span><span style="font-size: 16px; line-height: 1.6; color: #D6D2C8"><b style="color: #F2EFE7">Maszyna nie zastąpi sumienia</b> — może symulować empatię, ale nie ma moralnej świadomości. Decyzji o życiu ludzi nie wolno jej oddawać.</span></div>
+          <div style="display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px solid #2A2925"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: {{accent}}; padding-top: 3px">03</span><span style="font-size: 16px; line-height: 1.6; color: #D6D2C8"><b style="color: #F2EFE7">Wspólne rozeznawanie</b> — Papież zaprasza wszystkich do szukania, jak używać nowych technologii dla integralnego rozwoju człowieka.</span></div>
+        </div>
+        <p style="margin: 0; font-size: 17px; line-height: 1.65; color: #D6D2C8"><b style="color: #F2EFE7">Dlaczego to dla nas ważne?</b> <br>Harcerstwo to miejsce, gdzie takie rozeznawanie może się dziać w praktyce — w drużynach, na obozach i w kształceniu instruktorów. Pirx jest naszą odpowiedzią na to wezwanie.</p>
+        <a href="https://www.vatican.va/content/leo-xiv/pl/encyclicals/documents/20260515-magnifica-humanitas.html" target="_blank" rel="noopener" style="align-self: flex-start; text-decoration: none; border: 1.5px solid #5A574F; color: #F2EFE7; font-weight: 600; font-size: 16px; padding: 14px 26px; border-radius: 999px">Przeczytaj encyklikę na vatican.va ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DLACZEGO PIRX -->
+  <section id="dlaczego" style="background: #0E0E0C; color: #F2EFE7; border-top: 1px solid #2A2925">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 104px clamp(20px, 5vw, 32px) 96px; display: flex; flex-direction: column; gap: 48px">
+      <div style="display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center">
+      <div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 18px; max-width: 760px">
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: {{accent}}">DLACZEGO PIRX</div>
+        <h2 style="margin: 0; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em">Pilot, który nie oddaje sterów maszynie</h2>
+        <p style="margin: 0; font-size: clamp(19px, 2vw, 23px); line-height: 1.45; color: #D6D2C8">Pilot Pirx z opowiadań Stanisława Lema lata na najnowocześniejszych systemach i współpracuje z maszynami. Kiedy jednak zawodzą, ratuje go to, co ludzkie: instynkt, sumienie i zdrowy rozsądek.</p>
+      </div>
+      <svg viewBox="0 0 360 300" style="flex: 1 1 300px; width: 100%; max-width: 400px; height: auto" role="img" aria-label="Sztuczny horyzont i wyłączony autopilot">
+        <circle cx="180" cy="130" r="104" fill="none" stroke="#34322D" stroke-width="1.5"></circle>
+        <circle cx="180" cy="130" r="80" fill="none" stroke="#34322D" stroke-width="1" stroke-dasharray="2 6"></circle>
+        <g>
+          <line x1="76" y1="130" x2="284" y2="130" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" style="filter: drop-shadow(0 0 4px rgba(127,180,232,0.75)) drop-shadow(0 0 12px rgba(127,180,232,0.35))"></line>
+          <animateTransform attributeName="transform" type="rotate" values="-6 180 130;5 180 130;-2 180 130;-6 180 130" dur="9s" repeatCount="indefinite"></animateTransform>
+        </g>
+        <path d="M150 130 H168 L180 140 L192 130 H210" fill="none" stroke="#F2EFE7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        <circle cx="180" cy="130" r="2.5" fill="#F2EFE7"></circle>
+        <rect x="118" y="262" width="34" height="18" rx="9" fill="none" stroke="#5A574F" stroke-width="1.5"></rect>
+        <circle cx="127" cy="271" r="5" fill="#5A574F"></circle>
+        <text x="162" y="275" fill="#A29E94" style="font-family: 'IBM Plex Mono', monospace" font-size="11" letter-spacing="1.5">AUTOPILOT · OFF</text>
+      </svg>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px">
+        <template data-for="{{tales}}" data-as="t">
+          <article style="background: #1B1A17; border: 1px solid #34322D; border-radius: 4px; padding: 28px 26px; display: flex; flex-direction: column; gap: 14px">
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: {{accent}}">{{t.tag}}</span>
+            <h3 style="margin: 0; font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em">{{t.title}}</h3>
+            <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A29E94">{{t.text}}</p>
+          </article>
+        </template>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: stretch; border-top: 1px solid #2A2925; padding-top: 40px">
+        <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 14px">
+          <h3 style="margin: 0; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">Co to znaczy dla nas?</h3>
+          <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #D6D2C8">Pirx nie jest wrogiem techniki. Zna ją dobrze i korzysta z niej na co dzień, ale nie ufa jej bezwarunkowo.</p>
+          <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #D6D2C8">Tacy chcemy być jako instruktorzy:</p>
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 17px; line-height: 1.5; color: #D6D2C8">
+            <li style="display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: baseline"><span style="width: 7px; height: 7px; border-radius: 50%; background: {{accent}}; transform: translateY(-2px)"></span><span><b style="color: #F2EFE7">Otwarci</b> — znamy nowe narzędzia i umiemy z nich korzystać.</span></li>
+            <li style="display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: baseline"><span style="width: 7px; height: 7px; border-radius: 50%; background: {{accent}}; transform: translateY(-2px)"></span><span><b style="color: #F2EFE7">Ciekawi świata</b> — sprawdzamy, zanim ocenimy.</span></li>
+            <li style="display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: baseline"><span style="width: 7px; height: 7px; border-radius: 50%; background: {{accent}}; transform: translateY(-2px)"></span><span><b style="color: #F2EFE7">Czujni</b> — widzimy, kiedy technologia zaczyna nami sterować.</span></li>
+            <li style="display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: baseline"><span style="width: 7px; height: 7px; border-radius: 50%; background: {{accent}}; transform: translateY(-2px)"></span><span><b style="color: #F2EFE7">Odpowiedzialni</b> — sami odpowiadamy za tych, których prowadzimy.</span></li>
+            <li style="display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: baseline"><span style="width: 7px; height: 7px; border-radius: 50%; background: {{accent}}; transform: translateY(-2px)"></span><span><b style="color: #F2EFE7">Przewodnikami</b> — uczymy młodych korzystać z technologii, a nie dać się jej wykorzystać.</span></li>
+          </ul>
+        </div>
+        <aside style="flex: 1 1 320px; max-width: 480px; background: #1B1A17; color: #F2EFE7; border: 1px solid #34322D; border-radius: 4px; padding: 24px; display: flex; gap: 24px; align-items: stretch">
+          <div data-picture-slot style="flex: 0 0 40%; min-height: 220px; border-radius: 3px; background: #2A2925; border: 1px dashed {{accent}}; display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #A29E94; line-height: 1.4">Okładka<br>książki</div>
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: {{accent}}">DO PRZECZYTANIA</span>
+            <div style="display: flex; flex-direction: column; gap: 2px; margin-top: 18px">
+              <span style="font-size: 17px; font-weight: 600; line-height: 1.3; color: #F2EFE7">Stanisław Lem</span>
+              <span style="font-size: 17px; font-weight: 600; line-height: 1.3; color: #F2EFE7">„Opowieści o pilocie Pirxie”</span>
+            </div>
+            <span style="margin-top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A29E94">Zbiór opowiadań · 1968</span>
+            <p style="margin: 16px 0 0; padding-top: 16px; border-top: 1px solid #2A2925; font-size: 15px; line-height: 1.55; color: #A29E94">Dobra lektura na zbiórkę kadry albo wieczór na obozie.</p>
+            <div style="flex: 1; min-height: 20px" aria-hidden="true"></div>
+            <a href="https://pl.wikipedia.org/wiki/Opowie%C5%9Bci_o_pilocie_Pirxie" target="_blank" rel="noopener" style="align-self: flex-start; text-decoration: none; border: 1.5px solid #5A574F; color: #F2EFE7; font-weight: 600; font-size: 15px; padding: 11px 20px; border-radius: 999px">Więcej o książce ↗</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZAŁOGA CTA -->
+  <section style="border-top: 1px solid #2A2925">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 96px clamp(20px, 5vw, 32px); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
+      <p style="margin: 0; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; font-weight: 800; letter-spacing: -0.03em">Załogą możesz być <span style="color: {{accent}}">Ty.</span></p>
+      <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A29E94">Czekamy na Ciebie — dołącz do nas.</p>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding-top: 8px">
+        <a href="formularz.html" style="text-decoration: none; background: {{accent}}; color: #0E0E0C; font-size: 17px; font-weight: 600; padding: 16px 30px; border-radius: 999px">Dołącz do załogi</a>
+        <a href="drzewo-inicjatyw.html" style="text-decoration: none; border: 1.5px solid #5A574F; color: #F2EFE7; font-size: 17px; font-weight: 600; padding: 15px 28px; border-radius: 999px">Zobacz drzewo inicjatyw</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ISKRĘ ZAPALILI -->
+  <section style="border-top: 1px solid #2A2925">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 72px clamp(20px, 5vw, 32px) 88px; display: flex; flex-direction: column; align-items: center; gap: 36px">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #A29E94">ISKRĘ ZAPALILI</div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 32px 40px">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; width: 160px; text-align: center">
+          <div data-picture-slot style="width: 88px; height: 88px; border-radius: 50%; background: #24231F; border: 1px solid #34322D; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 15px; color: #D6D2C8">AK</div>
+          <span style="font-size: 15px; line-height: 1.35; color: #D6D2C8">hm. Anna Kaleta</span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; width: 160px; text-align: center">
+          <div data-picture-slot style="width: 88px; height: 88px; border-radius: 50%; background: #24231F; border: 1px solid #34322D; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 15px; color: #D6D2C8">KO</div>
+          <span style="font-size: 15px; line-height: 1.35; color: #D6D2C8">phm. Krzysztof Ołdakowski</span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; width: 160px; text-align: center">
+          <div data-picture-slot style="width: 88px; height: 88px; border-radius: 50%; background: #24231F; border: 1px solid #34322D; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 15px; color: #D6D2C8">MO</div>
+          <span style="font-size: 15px; line-height: 1.35; color: #D6D2C8">hm. Maciej Ołdakowski</span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; width: 160px; text-align: center">
+          <div data-picture-slot style="width: 88px; height: 88px; border-radius: 50%; background: #24231F; border: 1px solid #34322D; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 15px; color: #D6D2C8">JP</div>
+          <span style="font-size: 15px; line-height: 1.35; color: #D6D2C8">hm. Jan Piotrowski</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="kontakt" style="border-top: 1px solid #34322D">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 32px clamp(20px, 5vw, 32px); display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #A29E94">
+      <span>PIRX · Manifest</span>
+      <a href="mailto:[kontakt@pirx.pl]">[kontakt@pirx.pl]</a>
+      <a href="#top" style="text-decoration: none">↑ Na górę</a>
+    </div>
+  </footer>
+</div>
+</template>
+<script type="text/plain" id="pirx-logic" data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#6083c4&quot;,&quot;options&quot;:[&quot;#6083c4&quot;,&quot;#E8572A&quot;,&quot;#F2B33D&quot;,&quot;#9BCB7A&quot;]},&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:3600}}">
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#6083c4';
+    const essay = [
+      'Pirx jest próbą odpowiedzi na problemy, które są wokół nas i które tylko nabiorą na znaczeniu. Dzisiejsza młodzież dorasta w świecie, którego istotna część dzieje się cyfrowo — przez platformy społecznościowe, gry, media. O tym, że jest to wielkie wyzwanie współczesności, napisał sam Ojciec Święty Leon XIV w swojej pierwszej encyklice Magnifica humanitas — o trosce o osobę ludzką w dobie sztucznej inteligencji.',
+      'To świat pełen ukrytych niebezpieczeństw, który nie spełnia swoich obietnic. Media społecznościowe pogłębiają podziały, wiążą się ze zwiększoną depresją, samotnością i spadkiem zdolności skupienia. Podobne efekty można spotkać w niektórych grach, gdzie pojawiają się jawne mechaniki hazardowe. Internet daje łatwy dostęp do wartościowej wiedzy, ale też do treści pełnych patologii i przemocy.',
+      'Rolą harcerstwa od zawsze było prowadzenie młodzieży w stronę najlepszej wersji samych siebie, odpowiadanie na aktualne problemy społeczne oraz dążenie do wolności i niezależności. Dziś nasza wolność — możliwość podejmowania decyzji zgodnie z własną wolą — jest ograniczana, a nasza uwaga staje się towarem.',
+      'Jako harcerstwo dotychczas staraliśmy się łączyć dwa światy: obozy i wyjazdy pełne natury i ascezy cyfrowej oraz zbiórki, na których korzystaliśmy z najnowszych narzędzi. Kierunek był dobry, ale bez odpowiedniego reżimu trudno o efekt — działamy przeciwko bardzo uzależniającemu światu i presji społecznej.',
+      'Niewygodna prawda jest taka, że problem nie dotyczy tylko dzisiejszej młodzieży — tak samo dotyka nas, obecnych instruktorów. Dlatego Pirx jest grupą instruktorów, którzy chcą działać: po pierwsze przez zmianę siebie, po drugie przez przystosowanie harcerskiego programu tak, by kształtował odpowiedzialną i bezpieczną postawę wobec technologii cyfrowych.'
+    ];
+    const tales = [
+      { tag: 'KADET', title: 'Nie prymus, a jednak pilot', text: 'Roztargniony, przeciętny kadet. Zdaje egzamin, bo w kryzysie zachowuje spokój i myśli.' },
+      { tag: 'ROZPRAWA', title: 'Człowiek czy maszyna?', text: 'W załodze ukryto androida. Statek ratuje ludzkie wahanie, a nie doskonałość maszyny.' },
+      { tag: 'KOMANDOR', title: 'Odpowiedzialność zostaje przy człowieku', text: 'Doświadczony pilot zna swoje systemy na wylot i dlatego wie, kiedy im nie ufać.' }
+    ];
+    return {
+      menuOpen: !!this.state.menuOpen, menuClosed: !this.state.menuOpen, menuLabel: this.state.menuOpen ? 'Zamknij menu' : 'Otwórz menu', toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen }), closeMenu: () => this.setState({ menuOpen: false }),  accent, tales, story: [
+      'Młodzież dorasta w świecie, który w dużej części dzieje się cyfrowo. Media społecznościowe i gry obiecują wspólnotę, a często dają samotność, podziały i rozproszoną uwagę.',
+      'Harcerstwo zawsze odpowiadało na wyzwania swoich czasów i prowadziło do wolności. Dziś tę wolność ogranicza walka o naszą uwagę, która stała się towarem.',
+      'To wyzwanie dotyczy też nas, dorosłych. Dlatego najpierw zmieniamy własne nawyki, a potem program harcerski.'
+    ].map((text, i) => ({ text, no: '0' + (i + 1) })) };
+  }
+}
+</script>
+<script src="pirx-runtime.js"></script>
+</body>
+</html>

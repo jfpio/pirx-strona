@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pirx — drzewo inicjatyw</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E0E0C}
+a{color:inherit}a:hover{opacity:.75}
+*{box-sizing:border-box}
+@media (max-width: 600px){.pirx-trunk-bar{display:none !important}}
+/* NAV */
+.pirx-links{gap:4px !important;align-items:center}
+.pirx-links a{display:inline-flex;align-items:center;cursor:pointer;padding:10px 16px !important;border-radius:999px;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.pirx-links a:hover,.pirx-links a:focus-visible{opacity:1 !important;background:rgba(127,180,232,.16) !important;color:#FFFFFF !important;outline:none}
+.pirx-links a[href$="Test.dc.html"]{margin-left:12px;padding:8px 18px !important}
+.pirx-links a[href$="Test.dc.html"]:hover{border-color:#7FB4E8 !important}
+.pirx-menu>a{transition:color .2s ease}.pirx-menu>a:hover{opacity:1 !important;color:#8FB0E6}
+.pirx-burger{display:none}
+@media (max-width: 760px){.pirx-links{display:none !important}.pirx-burger{display:flex !important}}
+@media (min-width: 761px){.pirx-menu{display:none !important}}
+</style>
+<style>[data-picture-slot]{overflow:hidden}</style>
+</head>
+<body>
+<div id="pirx-root"></div>
+<template id="pirx-tpl">
+
+<div style="font-family: 'Inter Tight', system-ui, sans-serif; color: #0E0E0C; background: #F2EFE7; width: 100%">
+<div style="position: sticky; top: 0; z-index: 50; width: 100%; background: #0E0E0C; color: #F2EFE7; border-bottom: 1px solid #2A2925">
+  <nav style="max-width: 1240px; margin: 0 auto; padding: 12px clamp(20px, 5vw, 32px); display: flex; flex-wrap: wrap; gap: 0 32px; align-items: center; justify-content: space-between">
+    <a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none">
+      <svg width="26" height="34" viewBox="0 0 26 34" aria-hidden="true"><path d="M14 2 H8.5 A8 8 0 0 0 8.5 18 H14 Z" fill="#F2EFE7"></path><rect x="12.5" y="2" width="12" height="2.6" fill="#F2EFE7"></rect><rect x="12.5" y="2" width="2.6" height="30" fill="#F2EFE7"></rect><rect x="20" y="2" width="2.6" height="30" fill="#F2EFE7"></rect></svg>
+      <span style="font-weight: 800; font-size: 22px; letter-spacing: 0.14em">PIRX</span>
+    </a>
+    <div class="pirx-links" style="display: flex; gap: 28px; font-size: 15px; font-weight: 500; white-space: nowrap">
+      <a href="index.html#manifest" style="text-decoration: none; padding: 12px 0">Manifest</a>
+      <a href="drzewo-inicjatyw.html" style="text-decoration: none; padding: 12px 0; background: rgba(127,180,232,.16); color: #FFFFFF; border-radius: 999px; " aria-current="page">Drzewo inicjatyw</a>
+      <a href="o-nas.html" style="text-decoration: none; padding: 12px 0">Pirx i załoga</a>
+      <a href="#kontakt" style="text-decoration: none; padding: 12px 0">Kontakt</a>
+      <a href="test.html" style="text-decoration: none; align-self: center; background: transparent; color: #F2EFE7; border: 1.5px solid #5A574F; font-weight: 600; padding: 8px 18px; border-radius: 999px">Test</a>
+    </div>
+    <button class="pirx-burger" data-on-click="{{toggleMenu}}" aria-label="{{menuLabel}}" aria-expanded="{{menuOpen}}" style="width: 44px; height: 44px; border: 1px solid #34322D; border-radius: 12px; background: transparent; color: #F2EFE7; cursor: pointer; align-items: center; justify-content: center; padding: 0">
+      <template data-if="{{menuOpen}}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3 L15 15 M15 3 L3 15" fill="none" stroke="#F2EFE7" stroke-width="1.8" stroke-linecap="round"></path></svg></template>
+      <template data-if="{{menuClosed}}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5 H16 M2 9 H16 M2 13 H16" fill="none" stroke="#F2EFE7" stroke-width="1.8" stroke-linecap="round"></path></svg></template>
+    </button>
+  </nav>
+  <template data-if="{{menuOpen}}">
+    <div class="pirx-menu" style="border-top: 1px solid #2A2925; padding: 8px clamp(20px, 5vw, 32px) 20px; display: flex; flex-direction: column">
+      <a href="index.html#manifest" data-on-click="{{closeMenu}}" style="text-decoration: none; padding: 14px 0; font-size: 22px; font-weight: 600; border-bottom: 1px solid #2A2925">Manifest</a>
+      <a href="drzewo-inicjatyw.html" data-on-click="{{closeMenu}}" style="text-decoration: none; padding: 14px 0; font-size: 22px; font-weight: 600; border-bottom: 1px solid #2A2925">Drzewo inicjatyw</a>
+      <a href="o-nas.html" data-on-click="{{closeMenu}}" style="text-decoration: none; padding: 14px 0; font-size: 22px; font-weight: 600; border-bottom: 1px solid #2A2925">Pirx i załoga</a>
+      <a href="#kontakt" data-on-click="{{closeMenu}}" style="text-decoration: none; padding: 14px 0; font-size: 22px; font-weight: 600; border-bottom: 1px solid #2A2925">Kontakt</a>
+      <a href="test.html" style="text-decoration: none; margin-top: 16px; align-self: flex-start; background: transparent; color: #F2EFE7; border: 1.5px solid #5A574F; font-size: 18px; font-weight: 600; padding: 11px 22px; border-radius: 999px">Test: jak mocno wciąga cię ekran? →</a>
+    </div>
+  </template>
+</div>
+
+<!-- PLAN / ROADMAP -->
+<section id="plan" style="background: #0E0E0C; color: #F2EFE7; border-top: 1px solid #2A2925">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 64px clamp(20px, 5vw, 32px) 112px">
+    <h2 style="margin: 0 0 8px; font-size: clamp(24px, 2.6vw, 30px); line-height: 1.15; font-weight: 600; letter-spacing: -0.02em">Drzewo inicjatyw</h2>
+    <p style="margin: 0 0 20px; font-size: 15px; line-height: 1.55; color: #A29E94; max-width: 620px">Każda gałąź to inicjatywa prowadzona przez samych instruktorów. <br>Nie czekasz na przydział: wybierz planowaną inicjatywę, kliknij i dołącz.</p>
+    <div style="height: 28px" aria-hidden="true"></div>
+
+    <div style="display: flex; flex-direction: column; align-items: center">
+      <div style="background: #24231F; color: #F2EFE7; border-radius: 20px; padding: 18px 32px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; text-align: center; font-size: 18px; font-weight: 600">
+        <span style="display: flex; align-items: center; gap: 8px"><svg width="20" height="26" viewBox="0 0 26 34" aria-hidden="true"><path d="M14 2 H8.5 A8 8 0 0 0 8.5 18 H14 Z" fill="#F2EFE7"></path><rect x="12.5" y="2" width="12" height="2.6" fill="#F2EFE7"></rect><rect x="12.5" y="2" width="2.6" height="30" fill="#F2EFE7"></rect><rect x="20" y="2" width="2.6" height="30" fill="#F2EFE7"></rect></svg><span style="font-weight: 800; font-size: 17px; letter-spacing: 0.14em">PIRX</span></span>
+        Wychowanie cyfrowe w harcerstwie
+      </div>
+      <div style="width: 0; height: 32px; border-left: 1.5px solid #45433D" aria-hidden="true"></div>
+    </div>
+    <div style="position: relative">
+      <div class="pirx-trunk-bar" style="position: absolute; left: 12.5%; right: 12.5%; top: 0; border-top: 1.5px solid #45433D" aria-hidden="true"></div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 32px 20px">
+        <template data-for="{{branches}}" data-as="br">
+          <div style="display: flex; flex-direction: column; align-items: stretch">
+            <div class="pirx-trunk-bar" style="align-self: center; width: 0; height: 24px; border-left: 1.5px solid #45433D" aria-hidden="true"></div>
+            <button data-on-click="{{br.pick}}" aria-label="Więcej o gałęzi: {{br.title}}" style="cursor: pointer; font: inherit; text-align: left; background: #24231F; color: #F2EFE7; border: 0; border-radius: 14px; box-shadow: none; position: relative; padding: 22px 16px 16px; min-height: 96px; display: flex; align-items: center; justify-content: center; gap: 12px">
+              <span style="position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); background: #0E0E0C; border: 1px solid #45433D; border-radius: 999px; padding: 3px 12px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: #A29E94; white-space: nowrap">GAŁĄŹ {{br.no}}</span>
+              <span style="flex: none; width: 32px; display: flex; align-items: center; justify-content: center" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="{{br.icon}}" fill="none" stroke="{{accent}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+              <span style="flex: 0 1 auto; min-width: 0; font-size: 17px; font-weight: 500; line-height: 1.25">{{br.title}}</span>
+            </button>
+            <div style="margin-left: 22px; padding-top: 12px; display: flex; flex-direction: column; gap: 12px">
+              <template data-for="{{br.leaves}}" data-as="lf">
+                <div style="position: relative; display: flex; align-items: center">
+                  <span style="position: absolute; left: 0; top: -12px; height: {{lf.railH}}; border-left: 1.5px solid #34322D" aria-hidden="true"></span>
+                  <span style="width: 16px; flex: none; border-top: 1.5px solid #34322D" aria-hidden="true"></span>
+                  <button data-on-click="{{lf.pick}}" style="flex: 1; min-width: 0; text-align: left; cursor: pointer; font: inherit; background: {{lf.bg}}; color: {{lf.fg}}; border: 1.5px {{lf.borderStyle}} {{lf.borderColor}}; box-shadow: {{lf.ring}}; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+                    <span style="font-size: 15px; font-weight: 500; line-height: 1.3; color: {{lf.titleColor}}">{{lf.title}}</span>
+                    <span style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%">
+                      <span style="display: inline-flex; align-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.05em; padding: 4px 10px; border-radius: 999px; background: {{lf.badgeBg}}; color: {{lf.badgeFg}}; border: 1px {{lf.badgeBorderStyle}} {{lf.badgeBorder}}">{{lf.statusLabel}}</span>
+                      <span style="display: flex">
+                        <template data-for="{{lf.people}}" data-as="pp">
+                          <span style="width: 24px; height: 24px; margin-left: -6px; border-radius: 50%; background: #45433D; color: #F2EFE7; border: 1.5px solid #F2EFE7; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 9px">{{pp.ini}}</span>
+                        </template>
+                      </span>
+                    </span>
+                  </button>
+                </div>
+              </template>
+            </div>
+          </div>
+        </template>
+      </div>
+    </div>
+
+  </div>
+  <template data-if="{{modalOpen}}">
+    <div data-on-click="{{closeModal}}" style="position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); z-index: 100" aria-hidden="true"></div>
+    <div role="dialog" aria-modal="true" aria-label="{{sel.title}}" style="position: fixed; z-index: 101; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(760px, calc(100% - 32px)); max-height: calc(100vh - 48px); overflow: auto; background: #1B1A17; color: #F2EFE7; border: 1px solid #34322D; border-radius: 20px; padding: clamp(24px, 4vw, 40px); display: flex; flex-direction: column; gap: 20px">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+          <span style="display: inline-flex; align-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.05em; padding: 4px 10px; border-radius: 999px; background: {{sel.badgeBg}}; color: {{sel.badgeFg}}; border: 1px solid {{sel.badgeBorder}}">{{sel.statusLabel}}</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A29E94">GAŁĄŹ {{sel.branchNo}} · {{sel.branchTitle}}</span>
+        </div>
+        <button data-on-click="{{closeModal}}" aria-label="Zamknij" style="flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #45433D; background: transparent; color: #F2EFE7; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3 L13 13 M13 3 L3 13" fill="none" stroke="#F2EFE7" stroke-width="1.8" stroke-linecap="round"></path></svg></button>
+      </div>
+      <h3 style="margin: 0; font-size: clamp(26px, 3vw, 34px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">{{sel.title}}</h3>
+      <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #D6D2C8">{{sel.desc}}</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 24px 40px">
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #A29E94">KTO DZIAŁA</div>
+          <template data-if="{{sel.hasPeople}}">
+            <template data-for="{{sel.people}}" data-as="pp">
+              <div style="display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid #2A2925; font-size: 16px">
+                <span style="width: 32px; height: 32px; border-radius: 50%; background: #45433D; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px; flex: none">{{pp.ini}}</span>{{pp.name}}
+              </div>
+            </template>
+          </template>
+          <template data-if="{{sel.noPeople}}">
+            <div style="border: 1.5px dashed {{accent}}; border-radius: 12px; padding: 16px; font-size: 16px; line-height: 1.5; color: #D6D2C8">Nikt jeszcze nie prowadzi tej gałęzi. <b style="color: #F2EFE7">Może Ty?</b><br>{{sel.need}}</div>
+          </template>
+        </div>
+        <div style="display: flex; flex-direction: column">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #A29E94; margin-bottom: 4px">PLAN</div>
+          <template data-for="{{sel.plan}}" data-as="it">
+            <div style="display: flex; gap: 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #2A2925; font-size: 16px; line-height: 1.45">
+              <span style="width: 7px; height: 7px; border-radius: 50%; background: {{accent}}; flex: none; transform: translateY(-2px)"></span>{{it}}
+            </div>
+          </template>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">
+        <a href="formularz.html" target="_blank" rel="noopener" style="text-decoration: none; background: {{accent}}; color: #0E0E0C; font-weight: 600; font-size: 16px; padding: 15px 26px; border-radius: 999px">{{sel.cta}} ↗</a>
+        <button data-on-click="{{closeModal}}" style="cursor: pointer; font: inherit; background: transparent; color: #F2EFE7; border: 1.5px solid #5A574F; font-weight: 600; font-size: 16px; padding: 14px 26px; border-radius: 999px">Wróć do drzewa</button>
+      </div>
+    </div>
+  </template>
+  <template data-if="{{branchOpen}}">
+    <div data-on-click="{{closeBranch}}" style="position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); z-index: 100" aria-hidden="true"></div>
+    <div role="dialog" aria-modal="true" aria-label="{{selBr.title}}" style="position: fixed; z-index: 101; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(760px, calc(100% - 32px)); max-height: calc(100vh - 48px); overflow: auto; background: #1B1A17; color: #F2EFE7; border: 1px solid #34322D; border-radius: 20px; padding: clamp(24px, 4vw, 40px); display: flex; flex-direction: column; gap: 20px">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A29E94">GAŁĄŹ {{selBr.no}} · {{selBr.count}}</span>
+        <button data-on-click="{{closeBranch}}" aria-label="Zamknij" style="flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #45433D; background: transparent; color: #F2EFE7; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3 L13 13 M13 3 L3 13" fill="none" stroke="#F2EFE7" stroke-width="1.8" stroke-linecap="round"></path></svg></button>
+      </div>
+      <h3 style="margin: 0; font-size: clamp(26px, 3vw, 34px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">{{selBr.title}}</h3>
+      <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #D6D2C8">{{selBr.desc}}</p>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #A29E94">INICJATYWY W TEJ GAŁĘZI</div>
+        <template data-for="{{selBr.leaves}}" data-as="lf">
+          <button data-on-click="{{lf.pick}}" style="cursor: pointer; font: inherit; text-align: left; background: transparent; color: #F2EFE7; border: 0; border-bottom: 1px solid #2A2925; padding: 12px 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 16px">
+            <span>{{lf.title}}</span>
+            <span style="flex: none; display: inline-flex; align-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.05em; padding: 4px 10px; border-radius: 999px; background: {{lf.badgeBg}}; color: {{lf.badgeFg}}; border: 1px solid {{lf.badgeBorder}}">{{lf.statusLabel}}</span>
+          </button>
+        </template>
+      </div>
+      <div style="border: 1.5px dashed {{accent}}; border-radius: 12px; padding: 16px; font-size: 16px; line-height: 1.5; color: #D6D2C8">Brakuje tu czegoś ważnego? <b style="color: #F2EFE7">Zaproponuj własną inicjatywę</b> — jeśli masz pomysł i chęć, pomożemy go rozwinąć i znaleźć ludzi.</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">
+        <a href="formularz.html" target="_blank" rel="noopener" style="text-decoration: none; background: {{accent}}; color: #0E0E0C; font-weight: 600; font-size: 16px; padding: 15px 26px; border-radius: 999px">Mam pomysł na inicjatywę ↗</a>
+        <button data-on-click="{{closeBranch}}" style="cursor: pointer; font: inherit; background: transparent; color: #F2EFE7; border: 1.5px solid #5A574F; font-weight: 600; font-size: 16px; padding: 14px 26px; border-radius: 999px">Wróć do drzewa</button>
+      </div>
+    </div>
+  </template>
+</section>
+
+<!-- FOOTER -->
+<footer id="kontakt" style="background: #0E0E0C; color: #F2EFE7; border-top: 1px solid #34322D">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 80px clamp(20px, 5vw, 32px) 40px; display: flex; flex-direction: column; gap: 48px">
+    <figure style="margin: 0; display: flex; flex-direction: column; gap: 24px; max-width: 1000px">
+      <blockquote style="margin: 0; font-size: 32px; line-height: 1.1; font-weight: 400; letter-spacing: -0.64px">„Młodzież musi czuć, że zajmuje się czymś ważnym, że styka się, dotyka czegoś ważnego, czegoś nowoczesnego, czegoś wielkiego…” <span style="color: {{accent}}">¶</span></blockquote>
+      <figcaption style="font-size: 17px; color: #A29E94">— hm. Stanisław Broniewski „Orsza”</figcaption>
+    </figure>
+    <div style="display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between; border-top: 1px solid #34322D; padding-top: 24px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #A29E94">
+      <span>PIRX · Manifest</span>
+      <a href="mailto:[kontakt@pirx.pl]">[kontakt@pirx.pl]</a>
+      <span>[telefon kontaktowy]</span>
+    </div>
+  </div>
+</footer>
+
+</div>
+</template>
+<script type="text/plain" id="pirx-logic" data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#7FB4E8&quot;,&quot;options&quot;:[&quot;#E8572A&quot;,&quot;#F2B33D&quot;,&quot;#7FB4E8&quot;,&quot;#9BCB7A&quot;]},&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1900}}">
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { picked: 'a1', menuOpen: false }; }
+  renderVals() {
+    const accent = this.props.accent ?? '#6083c4';
+    const theses = [{"no": "01", "title": "Nowe środowisko życia", "paras": ["Robert Baden-Powell tworzył skauting w czasach rewolucji przemysłowej, gdy życie społeczne w coraz większym stopniu przenosiło się ze wsi do miast. Odpowiedź na związane z tym wyzwania wychowawcze widział w powrocie do natury i wychowaniu przez działanie.", "Dzisiaj jesteśmy świadkami kolejnej przemiany środowiska życia człowieka – coraz większa część naszej codzienności przenosi się do świata cyfrowego. Harcerstwo nie może pozostać obojętne wobec tej zmiany. Odpowiedzią powinien być rozwój programu harcerskiego w obszarze, który nazywamy wychowaniem cyfrowym."]}, {"no": "02", "title": "Abstynencja i wolność", "paras": ["Harcerstwo ma długą tradycję abstynencką. Dzisiaj jednak wielu z nas, również instruktorów, doświadcza trudności w zachowaniu kontroli nad korzystaniem z telefonu.", "Tak jak niegdyś zaborcy czerpali zyski z rozpowszechniania alkoholu, pomimo jego szkodliwości społecznej, tak dzisiaj wielkie koncerny technologiczne czerpią zyski z zawłaszczania naszej uwagi. Nasz czas, skupienie i zaangażowanie stały się towarem.", "Odpowiedzią na ówczesne zagrożenia był między innymi ruch Eleusis, którego ideały znalazły odzwierciedlenie w dziesiątym punkcie Prawa Harcerskiego. Nadszedł czas, aby harcerstwo na nowo odczytało swoją tradycję abstynencką wobec współczesnych zagrożeń dla wolności człowieka."]}, {"no": "03", "title": "Innowacyjność i nowoczesność", "paras": ["Harcerstwo u początków swojego istnienia było ruchem niezwykle nowoczesnym, otwartym na osiągnięcia nauki i techniki.", "Również dzisiaj nie możemy stać się skansenem – powinniśmy być kuźnią talentów zdolnych do twórczego wykorzystywania nowych technologii.", "Dlatego obok wychowania do umiaru i wolności od uzależnień musimy rozwijać własne kompetencje cyfrowe oraz uczyć się świadomego, krytycznego i twórczego korzystania z systemów sztucznej inteligencji."]}, {"no": "04", "title": "Nowa Biała Służba", "paras": ["W 2026 roku Ojciec Święty Leon XIV ogłosił encyklikę Magnifica humanitas, poświęconą trosce o osobę ludzką w dobie sztucznej inteligencji. Wzywa w niej do wspólnego rozeznawania możliwości i zagrożeń związanych z nowymi technologiami, aby służyły one integralnemu rozwojowi człowieka.", "Widzimy w harcerstwie szczególnie wartościowe środowisko takiego rozeznawania na gruncie wychowania dzieci i młodzieży.", "Wierzymy, że rozwiązania wypracowane dzięki doświadczeniu tysięcy harcerek, harcerzy i ich wychowawców mogą służyć nie tylko ruchowi harcerskiemu, lecz także całemu społeczeństwu."]}];
+    const essay = ["¶irx jest próbą odpowiedzi na problemy, które są wokół nas i które tylko nabiorą na znaczeniu. Dzisiejsza młodzież dorasta w świecie, którego istotna część dzieje się cyfrowo - przez platformy społecznościowe, gry, media. Jest to świat na którym zostały wytrenowane duże modele językowe (LLMy jak ChatGPT) - narzędzie które wprowadza sporo niepewności w przyszłość. O tym, że jest to wielkie wyzwanie współczesności zauważył sam Ojciec Święty Leon XIV pisząc swoją pierwszą encyklikę - MAGNIFICA HUMANITAS - o trosce o osobę ludzką w dobie sztucznej inteligencji.", "Jest to świat pełen ukrytych niebezpieczeństw, gdzie świat w który wchodzi młodzież nie spełnia swoich obietnic. Media społecznościowe są narzędziem tworzenia silniejszego podziału społecznego i klasowego, prowadzą do zmian w zachowaniach korelując zarówno ze zwiększoną depresją, samotnością oraz spadkiem utrzymywania uwagi. W ten sposób stając się anty-społecznościowe i obciążające szczególnie dla przyszłości młodych ludzi. Podobne efekty można spotkać w niektórych grach komputerowych, gdzie pojawiają się jawne mechaniki hazardowe oraz często przemoc słowa. Pomimo tego, że internet daje możliwość łatwego dostępu do wartościowej wiedzy, to umożliwia też dostęp do treści pełnych patologii i przemocy.", "Rolą harcerstwa od zawsze było ukierunkowywanie młodzieży w stronę najlepszej wersji ich samych, adresowanie aktualnych problemów społecznych oraz dążenie do wolności i niezależności. Było to prawdą zarówno w czasach walki z zaborcami, II Wojny Światowej, jak i późniejszych czasów komunistycznych. Dziś już stoimy przed wyzwaniem, gdzie nasza wolność, jako możliwość podejmowania decyzji zgodnie z własną wolą jest ograniczana, gdzie nasza uwaga staje się towarem, a celem dużych korporacji jest zachęcenie nas, abyśmy spędzali czas głównie w internecie - bo to generuje im zyski. Popularne platformy społecznościowe nie są darmowe, a treści, które tam tworzymy nie należą tak naprawdę do nas. Za pomocą tych platform można wpływać na nasze decyzje zakupowe, ale też polityczne. Do tego dochodzi sztuczna inteligencja, która znowu może dalej pogłębić różnice społeczne na ludzi, którzy płacą za nią i z niej korzystają i na tych, którzy korzystają z darmowych słabszych wersji, gdzie to oni są produktem.", "Jako harcerstwo dotychczas szliśmy na fali i staraliśmy się podążać za trendami - posiadając media społecznościowe, reklamując się, ale też korzystając z nich do sprawniejszej komunikacji, czy promocji dobrych inicjatyw. W pewien sposób kierunek, który podejmowaliśmy był dobry - staraliśmy się połączyć te dwa światy, gdzie z jednej strony obozy i wyjazdy harcerskie były światem pełnym natury i ascezy cyfrowej, a zbiórki często wprowadzały wykorzystywanie najnowszych narzędzi cyfrowych. Natomiast bez odpowiedniego reżimu ciężko, aby te działania przyniosły efekt - w końcu działamy przeciwko bardzo uzależniającemu światu i naprzeciw presji społecznej.", "Niewygodną prawdą w tym wszystkim jest to, że problem nie dotyczy tylko dzisiejszej młodzieży - problem ten tak samo dotyka nas - obecnych instruktorów. Dlatego ¶irx jest grupą instruktorów, którzy chcą zacząć działać przez po pierwsze zmianę siebie, a po drugie przez przystosowanie harcerskiego programu, aby kształtował odpowiedzialną i bezpieczną postawę wobec technologii cyfrowych oraz przygotowania ich do funkcjonowania w społeczeństwie cyfrowym."];
+    const tree = [{"no": "01", "title": "Program dla drużyn", "leaves": [{"id": "a1", "title": "Materiały metodyczne dla zuchów", "status": "open", "people": [], "desc": "Gry, opowieści i zbiórki, które uczą najmłodszych zdrowych nawyków wobec ekranów — zanim dostaną pierwszy telefon.", "need": "Szukamy instruktorów, którzy pracują z gromadami zuchowymi.", "plan": ["Zebrać doświadczenia drużynowych zuchowych", "Przygotować cykl zbiórek tematycznych", "Przetestować w kilku gromadach"]}, {"id": "a2", "title": "Scenariusze zbiórek harcerskich", "status": "active", "people": [{"ini": "??", "name": "[Imię Nazwisko]"}, {"ini": "??", "name": "[Imię Nazwisko]"}], "desc": "Gotowe scenariusze zbiórek o mądrym korzystaniu z AI i odzyskiwaniu uwagi.", "need": "", "plan": ["[krok 1]", "[krok 2]", "[krok 3]"]}, {"id": "a3", "title": "Sprawność / wyzwanie cyfrowe", "status": "open", "people": [], "desc": "Sprawność lub wyzwanie, które nagradza świadome korzystanie z technologii, a nie czas przed ekranem.", "need": "Szukamy osób z doświadczeniem w tworzeniu sprawności i wymagań.", "plan": ["Zaprojektować wymagania", "Skonsultować z wydziałem programowym", "Pilotaż w drużynach"]}]}, {"no": "02", "title": "Kształcenie instruktorów", "leaves": [{"id": "b1", "title": "Warsztat: AI w pracy drużynowego", "status": "active", "people": [{"ini": "??", "name": "[Imię Nazwisko]"}], "desc": "Praktyczny warsztat na żywo: gdzie AI realnie oszczędza czas drużynowego, a gdzie odbiera myślenie.", "need": "", "plan": ["[krok 1]", "[krok 2]", "[krok 3]"]}, {"id": "b2", "title": "Moduł na kursach drużynowych", "status": "open", "people": [], "desc": "Blok o wychowaniu cyfrowym włączony do programu kursów drużynowych i podharcmistrzowskich.", "need": "Szukamy kadry kursów kształceniowych.", "plan": ["Przygotować konspekt modułu", "Pilotaż na jednym kursie", "Udostępnić innym kursom"]}]}, {"no": "03", "title": "Minimalizm cyfrowy", "leaves": [{"id": "c1", "title": "Obozy offline", "status": "planned", "people": [], "desc": "Zasady korzystania z telefonów na obozach i wieczory bez ekranu jako tradycja.", "need": "Szukamy komendantów obozów, którzy chcą to przetestować.", "plan": ["Spisać dobre praktyki", "Przygotować wzór zasad dla obozu", "Zebrać relacje po lecie"]}, {"id": "c2", "title": "Umowa cyfrowa drużyny", "status": "open", "people": [], "desc": "Prosty wzór umowy, którą drużyna sama ustala: kiedy telefony, jak komunikacja, co publikujemy.", "need": "Szukamy drużynowych, którzy chcą wypróbować wzór.", "plan": ["Napisać wzór umowy", "Przetestować w drużynach", "Poprawić na podstawie uwag"]}]}, {"no": "04", "title": "Statut i struktury", "leaves": [{"id": "d1", "title": "Poprawka do statutu ZHR", "status": "active", "people": [{"ini": "AK", "name": "hm. Anna Kaleta"}, {"ini": "KO", "name": "phm. Krzysztof Ołdakowski"}, {"ini": "MO", "name": "hm. Maciej Ołdakowski"}], "desc": "Dopisanie wychowania cyfrowego do zadań statutowych ZHR: nowa lit. l) w § 6 pkt 10.", "need": "", "plan": ["Wybór jednego z dwóch wariantów brzmienia", "Zebranie poparcia", "Zgłoszenie na [Zjazd ZHR, data]"]}, {"id": "d2", "title": "Rekomendacje dla władz ZHR", "status": "planned", "people": [], "desc": "Zebrane wnioski z działań w formie rekomendacji dla władz związku.", "need": "Ruszy po pierwszych pilotażach.", "plan": ["[krok 1]", "[krok 2]"]}]}];
+    const picked = typeof this.state.picked === 'string' ? this.state.picked : 'a1';
+    const modalOpen = !!this.state.modalOpen;
+    const hx = accent.replace('#', ''); const tint = 'rgba(' + parseInt(hx.slice(0, 2), 16) + ',' + parseInt(hx.slice(2, 4), 16) + ',' + parseInt(hx.slice(4, 6), 16) + ',0.16)';
+    const ST = {
+      active: { label: 'ZESPÓŁ JUŻ DZIAŁA', bg: '#F2EFE7', fg: '#0E0E0C', tc: '#0E0E0C', bs: 'solid', bc: '#7FB4E8', bb: '#7FB4E8', bf: '#0E0E0C', bd: '#7FB4E8', bds: 'solid', mb: '#7FB4E8', mf: '#0E0E0C', md: '#7FB4E8', cta: 'Chcę dołączyć do zespołu' },
+      planned: { label: 'PLANOWANE', bg: '#F2EFE7', fg: '#0E0E0C', tc: '#0E0E0C', bs: 'solid', bc: '#F2EFE7', bb: 'transparent', bf: '#5A574F', bd: '#BDB8AC', bds: 'solid', mb: 'transparent', mf: '#D6D2C8', md: '#8A877F', cta: 'Dołączam do tej inicjatywy' }
+    };
+    let sel = null;
+    const BD = { '01': 'Wszystko, co trafia bezpośrednio do drużyn i gromad: gotowe zbiórki, gry i wyzwania, które uczą mądrego korzystania z technologii. Chodzi o to, żeby drużynowy nie musiał wymyślać wszystkiego sam — tylko sięgnąć po sprawdzony materiał.', '02': 'Wychowanie cyfrowe zaczyna się od nas. Ta gałąź przygotowuje instruktorów: warsztaty, moduły na kursach i materiały, dzięki którym kadra sama rozumie temat i umie o nim rozmawiać z młodzieżą.', '03': 'Praktyka umiaru: obozy i wyjazdy bez ekranów, wspólne zasady w drużynie, odzyskiwanie uwagi. Szukamy sposobów, które działają w prawdziwym harcerskim życiu, a nie tylko na papierze.', '04': 'Zmiany na poziomie całego związku: zapis w statucie, rekomendacje dla władz i miejsce wychowania cyfrowego w strukturach ZHR. To gałąź dla osób, które lubią pracę nad dokumentami i rozmowy z władzami.' };
+    const BI = { '01': 'M12 11 A3.2 3.2 0 1 0 12 4.6 A3.2 3.2 0 1 0 12 11 Z M6 20 C6 16 8.6 13.6 12 13.6 C15.4 13.6 18 16 18 20 M5 11.5 A2.4 2.4 0 1 0 5 6.7 A2.4 2.4 0 1 0 5 11.5 Z M1.8 18.5 C1.8 15.6 3.2 13.9 5.2 13.6 M19 11.5 A2.4 2.4 0 1 0 19 6.7 A2.4 2.4 0 1 0 19 11.5 Z M22.2 18.5 C22.2 15.6 20.8 13.9 18.8 13.6', '02': 'M10 11 A3.4 3.4 0 1 0 10 4.2 A3.4 3.4 0 1 0 10 11 Z M3 20 C3 15.6 6 13.2 10 13.2 C11.2 13.2 12.3 13.4 13.2 13.8 M18 12 L19 14.62 L21.8 14.76 L19.62 16.53 L20.35 19.24 L18 17.7 L15.65 19.24 L16.38 16.53 L14.2 14.76 L17 14.62 Z', '03': 'M8 3 H16 A1.5 1.5 0 0 1 17.5 4.5 V19.5 A1.5 1.5 0 0 1 16 21 H8 A1.5 1.5 0 0 1 6.5 19.5 V4.5 A1.5 1.5 0 0 1 8 3 Z M4 4 L20 20', '04': 'M6 3 H14 L19 8 V21 H6 Z M14 3 V8 H19 M9 13 H16 M9 17 H16' };
+    const branches = tree.map((br) => ({ ...br, icon: BI[br.no] || '', desc: BD[br.no] || '', pick: () => this.setState({ pickedBranch: br.no, branchOpen: true, modalOpen: false }), leaves: [...br.leaves].sort((a, b) => (b.status === 'active') - (a.status === 'active')).map((lf, li, arr) => {
+      const st = ST[lf.status === 'active' ? 'active' : 'planned'];
+      const item = { ...lf, railH: li === arr.length - 1 ? 'calc(50% + 12.75px)' : 'calc(100% + 12px)', branchNo: br.no, branchTitle: br.title, statusLabel: st.label, badgeBg: st.bb, badgeFg: st.bf, badgeBorder: st.bd, badgeBorderStyle: st.bds, titleColor: st.tc, bg: st.bg, fg: st.fg, borderStyle: st.bs, borderColor: st.bc, cta: st.cta, hasPeople: lf.people.length > 0, noPeople: lf.people.length === 0, ring: modalOpen && lf.id === picked ? '0 0 0 2px #0E0E0C, 0 0 0 4px ' + accent : 'none', pick: () => this.setState({ picked: lf.id, modalOpen: true, branchOpen: false }) };
+      if (lf.id === picked) sel = { ...item, badgeBg: st.mb, badgeFg: st.mf, badgeBorder: st.md };
+      return item;
+    }) }));
+    return { menuOpen: this.state.menuOpen, menuClosed: !this.state.menuOpen, menuLabel: this.state.menuOpen ? "Zamknij menu" : "Otwórz menu", toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen }), closeMenu: () => this.setState({ menuOpen: false }), accent, theses: theses.map((t, i) => ({ ...t, is1: i === 0, is2: i === 1, is3: i === 2, is4: i === 3 })), essay, essayBlocks: essay.slice(0, 4).map((text, i) => ({ text, no: '0' + (i + 1), label: ["ŚWIAT CYFROWY", "UKRYTE NIEBEZPIECZEŃSTWA", "WOLNOŚĆ I UWAGA", "HARCERSTWO DOTYCHCZAS"][i] })), essayLast: essay[4], branches, sel, modalOpen, closeModal: () => this.setState({ modalOpen: false }), branchOpen: !!this.state.branchOpen, closeBranch: () => this.setState({ branchOpen: false }), selBr: (() => { const b = branches.find((x) => x.no === this.state.pickedBranch) || branches[0]; const n = b.leaves.length; return { ...b, count: n + (n === 1 ? ' INICJATYWA' : (n < 5 ? ' INICJATYWY' : ' INICJATYW')), leaves: b.leaves.map((l) => ({ ...l, badgeBg: l.status === 'active' ? '#6FBF73' : 'transparent', badgeFg: l.status === 'active' ? '#0E0E0C' : '#D6D2C8', badgeBorder: l.status === 'active' ? '#6FBF73' : '#8A877F' })) }; })() };
+  }
+}
+</script>
+<script src="pirx-runtime.js"></script>
+</body>
+</html>

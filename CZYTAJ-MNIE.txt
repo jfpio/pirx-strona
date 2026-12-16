@@ -1,0 +1,28 @@
+PIRX — manifest wychowania cyfrowego
+Wersja finalna strony (16.12.2026)
+
+JAK OTWORZYĆ
+Rozpakuj folder i otwórz plik index.html w przeglądarce (Chrome, Safari, Firefox, Edge).
+Wszystkie ekrany są połączone nawigacją u góry. Strona działa też na telefonie.
+
+EKRANY
+- index.html — strona główna: manifest (4 tezy), drzewo inicjatyw, Czym jest Pirx, załoga
+- drzewo-inicjatyw.html — pełne drzewo inicjatyw z okienkami szczegółów
+- o-nas.html — Czym jest Pirx, encyklika Magnifica humanitas, Dlaczego Pirx, Iskrę zapalili
+- formularz.html — formularz zgłoszenia do inicjatywy
+- test.html — test „Jak mocno wciąga cię czarna dziura ekranu?”
+- pirx-runtime.js — mały skrypt, który uruchamia strony (musi leżeć w tym samym folderze)
+
+DO UZUPEŁNIENIA PRZED PUBLIKACJĄ
+- Zdjęcia: grupa instruktorów, zdjęcia załogi (AK, KO, MO, JP), zdjęcie papieża Leona XIV
+  (z prawami do publikacji, np. z Vatican Media) i okładka książki — w projekcie są puste pola.
+- Kontakt w stopce: [kontakt@pirx.pl] i [telefon kontaktowy].
+- Osoby w drzewie inicjatyw oznaczone jako [Imię Nazwisko] i kroki planu [krok 1] itd.
+- Link „Pełny tekst manifestu (PDF)” na stronie głównej nie ma jeszcze pliku.
+- Formularz i test to prototypy: formularz niczego nie wysyła, a test nie zapisuje wyników.
+  Do prawdziwego zbierania zgłoszeń potrzebny jest np. Google Forms albo obsługa formularzy na hostingu.
+
+JAK OPUBLIKOWAĆ
+Cały folder można wrzucić bez zmian na dowolny hosting stron statycznych
+(np. Netlify Drop, GitHub Pages, Cloudflare Pages albo serwer harcerski).
+Czcionki (Inter Tight, IBM Plex Mono) ładują się z Google Fonts, więc potrzebny jest internet.

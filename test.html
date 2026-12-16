@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pirx — test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E0E0C}
+*{box-sizing:border-box}
+.pirx-opt:hover{border-color:#0E0E0C !important}
+/* NAV */
+.pirx-links a,.pirx-menu a,.pirx-burger,nav>a{color:#F2EFE7;text-decoration:none}
+.pirx-links{gap:4px !important;align-items:center}
+.pirx-links a{display:inline-flex;align-items:center;cursor:pointer;padding:10px 16px !important;border-radius:999px;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.pirx-links a:hover,.pirx-links a:focus-visible{opacity:1 !important;background:rgba(127,180,232,.16) !important;color:#FFFFFF !important;outline:none}
+.pirx-links a[href$="Test.dc.html"]{margin-left:12px;padding:8px 18px !important}
+.pirx-links a[href$="Test.dc.html"]:hover{border-color:#7FB4E8 !important}
+.pirx-menu>a{transition:color .2s ease}.pirx-menu>a:hover{opacity:1 !important;color:#8FB0E6}
+.pirx-burger{display:none}
+@media (max-width: 760px){.pirx-links{display:none !important}.pirx-burger{display:flex !important}}
+@media (min-width: 761px){.pirx-menu{display:none !important}}
+</style>
+<style>[data-picture-slot]{overflow:hidden}</style>
+</head>
+<body>
+<div id="pirx-root"></div>
+<template id="pirx-tpl">
+
+<div style="font-family: 'Inter Tight', system-ui, sans-serif; background: #0E0E0C; color: #F2EFE7; width: 100%; min-height: 960px; display: flex; flex-direction: column">
+
+<div style="position: sticky; top: 0; z-index: 50; width: 100%; background: #0E0E0C; color: #F2EFE7; border-bottom: 1px solid #2A2925">
+  <nav style="max-width: 1240px; margin: 0 auto; padding: 12px clamp(20px, 5vw, 32px); display: flex; flex-wrap: wrap; gap: 0 32px; align-items: center; justify-content: space-between">
+    <a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none">
+      <svg width="26" height="34" viewBox="0 0 26 34" aria-hidden="true"><path d="M14 2 H8.5 A8 8 0 0 0 8.5 18 H14 Z" fill="#F2EFE7"></path><rect x="12.5" y="2" width="12" height="2.6" fill="#F2EFE7"></rect><rect x="12.5" y="2" width="2.6" height="30" fill="#F2EFE7"></rect><rect x="20" y="2" width="2.6" height="30" fill="#F2EFE7"></rect></svg>
+      <span style="font-weight: 800; font-size: 22px; letter-spacing: 0.14em">PIRX</span>
+    </a>
+    <div class="pirx-links" style="display: flex; gap: 28px; font-size: 15px; font-weight: 500; white-space: nowrap">
+      <a href="index.html#manifest" style="text-decoration: none; padding: 12px 0">Manifest</a>
+      <a href="drzewo-inicjatyw.html" style="text-decoration: none; padding: 12px 0">Drzewo inicjatyw</a>
+      <a href="o-nas.html" style="text-decoration: none; padding: 12px 0">Pirx i załoga</a>
+      <a href="index.html#kontakt" style="text-decoration: none; padding: 12px 0">Kontakt</a>
+      <a href="test.html" style="text-decoration: none; align-self: center; background: rgba(127,180,232,.16); color: #F2EFE7; border: 1.5px solid #5A574F; font-weight: 600; padding: 8px 18px; border-radius: 999px">Test</a>
+    </div>
+    <button class="pirx-burger" data-on-click="{{toggleMenu}}" aria-label="{{menuLabel}}" aria-expanded="{{menuOpen}}" style="width: 44px; height: 44px; border: 1px solid #34322D; border-radius: 12px; background: transparent; color: #F2EFE7; cursor: pointer; align-items: center; justify-content: center; padding: 0">
+      <template data-if="{{menuOpen}}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3 L15 15 M15 3 L3 15" fill="none" stroke="#F2EFE7" stroke-width="1.8" stroke-linecap="round"></path></svg></template>
+      <template data-if="{{menuClosed}}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5 H16 M2 9 H16 M2 13 H16" fill="none" stroke="#F2EFE7" stroke-width="1.8" stroke-linecap="round"></path></svg></template>
+    </button>
+  </nav>
+  <template data-if="{{menuOpen}}">
+    <div class="pirx-menu" style="border-top: 1px solid #2A2925; padding: 8px clamp(20px, 5vw, 32px) 20px; display: flex; flex-direction: column">
+      <a href="index.html#manifest" data-on-click="{{closeMenu}}" style="text-decoration: none; padding: 14px 0; font-size: 22px; font-weight: 600; border-bottom: 1px solid #2A2925">Manifest</a>
+      <a href="drzewo-inicjatyw.html" data-on-click="{{closeMenu}}" style="text-decoration: none; padding: 14px 0; font-size: 22px; font-weight: 600; border-bottom: 1px solid #2A2925">Drzewo inicjatyw</a>
+      <a href="o-nas.html" data-on-click="{{closeMenu}}" style="text-decoration: none; padding: 14px 0; font-size: 22px; font-weight: 600; border-bottom: 1px solid #2A2925">Pirx i załoga</a>
+      <a href="index.html#kontakt" data-on-click="{{closeMenu}}" style="text-decoration: none; padding: 14px 0; font-size: 22px; font-weight: 600; border-bottom: 1px solid #2A2925">Kontakt</a>
+      <a href="test.html" style="text-decoration: none; margin-top: 16px; align-self: flex-start; background: transparent; color: #F2EFE7; border: 1.5px solid #5A574F; font-size: 18px; font-weight: 600; padding: 11px 22px; border-radius: 999px">Test: jak mocno wciąga cię ekran? →</a>
+    </div>
+  </template>
+</div>
+
+
+  <main style="flex: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: 48px clamp(20px, 5vw, 32px) 80px; display: flex; flex-direction: column; gap: 32px">
+
+    <template data-if="{{isIntro}}">
+      <div style="display: flex; flex-direction: column; gap: 24px; padding-top: 24px">
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #A29E94">TEST · 8 PYTAŃ · 2 MINUTY</div>
+        <h1 style="margin: 0; font-size: clamp(36px, 5vw, 56px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Jak mocno wciąga cię <span style="color: #8A877F">czarna dziura</span> ekranu?</h1>
+        <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #D6D2C8">Szybki test dla instruktorów. Odpowiadaj szczerze, nikt nie patrzy. Na końcu dowiesz się, czy lecisz jak pilot Pirx, czy algorytm już przejął stery.</p>
+        <button data-on-click="{{start}}" style="align-self: flex-start; cursor: pointer; font: inherit; border: 0; background: {{accent}}; color: #0E0E0C; font-weight: 600; font-size: 17px; padding: 16px 28px; border-radius: 999px">Startujemy →</button>
+        <p style="margin: 0; font-size: 14px; color: #A29E94">To zabawa, nie diagnoza. Nie zbieramy twoich odpowiedzi.</p>
+      </div>
+    </template>
+
+    <template data-if="{{isQuestion}}">
+      <div style="display: flex; flex-direction: column; gap: 20px">
+        <div style="display: flex; justify-content: space-between; align-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #A29E94">
+          <button data-on-click="{{back}}" style="cursor: pointer; font: inherit; background: none; border: 0; color: #D6D2C8; padding: 12px 0">← Wstecz</button>
+          <span>PYTANIE {{qNo}} / {{qTotal}}</span>
+        </div>
+        <div style="height: 4px; background: #2A2925; border-radius: 4px; overflow: hidden"><div style="height: 100%; width: {{progress}}; background: {{accent}}"></div></div>
+        <div style="background: #EAE5D8; color: #0E0E0C; border-radius: 2px; padding: clamp(24px, 4vw, 40px); display: flex; flex-direction: column; gap: 20px">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 40px; line-height: 1">{{qNoPad}}.</div>
+          <h2 style="margin: 0; font-size: clamp(24px, 3vw, 32px); line-height: 1.2; font-weight: 700; letter-spacing: -0.02em">{{q.text}}</h2>
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <template data-for="{{q.options}}" data-as="o">
+              <button class="pirx-opt" data-on-click="{{o.pick}}" style="cursor: pointer; font: inherit; text-align: left; background: #F2EFE7; color: #0E0E0C; border: 1.5px solid #CFCABD; border-radius: 12px; padding: 16px 18px; font-size: 17px; line-height: 1.4; display: flex; gap: 14px; align-items: baseline">
+                <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #6B675E; flex: none">{{o.letter}}</span>{{o.label}}
+              </button>
+            </template>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <template data-if="{{isResult}}">
+      <div style="display: flex; flex-direction: column; gap: 24px">
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #A29E94">TWÓJ WYNIK · {{score}} / {{maxScore}} PKT</div>
+        <div style="height: 8px; background: #2A2925; border-radius: 8px; overflow: hidden"><div style="height: 100%; width: {{scoreWidth}}; background: {{accent}}"></div></div>
+        <h1 style="margin: 0; font-size: clamp(36px, 5vw, 56px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">{{tier.name}}</h1>
+        <p style="margin: 0; font-size: 19px; line-height: 1.6; color: #D6D2C8">{{tier.desc}}</p>
+        <div style="background: #1B1A17; border: 1px solid #34322D; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #A29E94">TWÓJ PIERWSZY KROK</div>
+          <p style="margin: 0; font-size: 17px; line-height: 1.55">{{tier.tip}}</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px">
+          <a href="index.html#manifest" style="text-decoration: none; background: {{accent}}; color: #0E0E0C; font-weight: 600; font-size: 16px; padding: 15px 26px; border-radius: 999px">Przeczytaj nasz manifest</a>
+          <button data-on-click="{{restart}}" style="cursor: pointer; font: inherit; background: transparent; color: #F2EFE7; border: 1.5px solid #5A574F; font-weight: 600; font-size: 16px; padding: 14px 26px; border-radius: 999px">Zrób jeszcze raz</button>
+        </div>
+        <p style="margin: 0; font-size: 14px; color: #A29E94">Podeślij test drużynowym ze swojego hufca. Ciekawe, kto wyląduje najbliżej horyzontu.</p>
+      </div>
+    </template>
+
+  </main>
+</div>
+</template>
+<script type="text/plain" id="pirx-logic" data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#6083c4&quot;,&quot;options&quot;:[&quot;#6083c4&quot;,&quot;#E8572A&quot;,&quot;#F2B33D&quot;,&quot;#9BCB7A&quot;]},&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1000}}">
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { step: 0, answers: [] }; }
+  renderVals() {
+    const accent = this.props.accent ?? '#6083c4';
+    const Q = [
+      { text: 'Budzisz się. Co robisz najpierw?', o: [['Pacierz, przeciąganie, myśl o dniu', 0], ['Wyłączam budzik i wstaję', 1], ['Sprawdzam „tylko na chwilę” powiadomienia', 2], ['Telefon śpi pod poduszką, budzimy się razem', 3]] },
+      { text: 'Na zbiórce twój telefon jest…', o: [['W plecaku, wyciszony', 0], ['W kieszeni, na wszelki wypadek', 1], ['W ręce: robię zdjęcia na profil drużyny', 2], ['Wszędzie: prowadzę z niego zbiórkę i odpisuję w przerwach', 3]] },
+      { text: 'Ile razy dziś odblokowałeś telefon?', o: [['Kilka, policzyłbym na palcach', 0], ['Kilkanaście, w granicach rozsądku', 1], ['Nie wiem, ale pewnie sporo', 2], ['Nie wiem i boję się sprawdzić', 3]] },
+      { text: 'Obóz, 10 dni bez zasięgu. To dla ciebie…', o: [['Raj', 0], ['Da się przeżyć', 1], ['Szukam „miejscówki z jedną kreską”', 2], ['Pakuję powerbank 20 000 mAh i antenę', 3]] },
+      { text: 'Piszesz konspekt zbiórki…', o: [['Kartka i długopis', 0], ['AI do burzy mózgów, resztę piszę sam', 0], ['AI pisze, ja poprawiam przecinki', 2], ['Konspekt? AI prowadzi, ja czytam z ekranu', 3]] },
+      { text: 'Zachód słońca nad jeziorem. Ty…', o: [['Po prostu patrzę', 0], ['Jedno zdjęcie i chowam telefon', 1], ['Relacja z muzyką, zanim słońce zajdzie', 2], ['Szukam idealnego filtra, a słońce już zaszło', 3]] },
+      { text: 'Powiadomienia w twoim telefonie…', o: [['Prawie wszystkie wyłączone', 0], ['Tylko te naprawdę ważne', 1], ['Domyślne, czyli wszystkie', 2], ['Mam nawet dźwięk na lajki', 3]] },
+      { text: 'Kiedy ostatnio nudziłeś się bez telefonu?', o: [['Wczoraj, wyszło z tego coś twórczego', 0], ['W tym tygodniu', 1], ['Nie pamiętam', 2], ['Nuda? Co to jest?', 3]] }
+    ];
+    const T = [
+      { max: 5, name: 'Pilot Pirx', desc: 'Trzymasz kurs. Korzystasz z techniki, ale stery są w twoich rękach. Tak jak Pirx: maszyny pomagają, prowadzi człowiek.', tip: 'Twoje doświadczenie jest cenne. Zajrzyj do drzewa inicjatyw i dołącz do otwartej gałęzi.' },
+      { max: 11, name: 'Stabilna orbita', desc: 'Krążysz bezpiecznie, ale grawitacja ekranu już działa. Czasem orbita sama się zacieśnia.', tip: 'Jeden wieczór w tygodniu bez telefonu. Zacznij jeszcze w tym tygodniu.' },
+      { max: 17, name: 'Blisko horyzontu', desc: 'Twoja uwaga coraz częściej wpada w czarną dziurę. Nie panikuj, ale czas na korektę kursu.', tip: 'Wyłącz powiadomienia z mediów społecznościowych i odłóż telefon poza sypialnię.' },
+      { max: 99, name: 'Za horyzontem zdarzeń', desc: 'Algorytm prowadzi statek. Ale Pirx też wpadał w tarapaty i wychodził z nich dzięki ludzkiemu instynktowi.', tip: 'Jeden mały krok: telefon w plecaku na najbliższej zbiórce. Zobacz, co się stanie.' }
+    ];
+    const { step, answers } = this.state;
+    const n = Q.length;
+    const score = answers.reduce((a, b) => a + b, 0);
+    const maxScore = 3 * n;
+    const idx = step - 1;
+    const q = step >= 1 && step <= n ? {
+      text: Q[idx].text,
+      options: Q[idx].o.map(([label, pts], i) => ({ label, letter: 'ABCD'[i], pick: () => this.setState({ step: step + 1, answers: [...answers.slice(0, idx), pts] }) }))
+    } : { text: '', options: [] };
+    return {
+      menuOpen: !!this.state.menuOpen, menuClosed: !this.state.menuOpen, menuLabel: this.state.menuOpen ? 'Zamknij menu' : 'Otwórz menu', toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen }), closeMenu: () => this.setState({ menuOpen: false }), 
+      accent,
+      isIntro: step === 0,
+      isQuestion: step >= 1 && step <= n,
+      isResult: step > n,
+      q, qNo: String(step), qNoPad: String(step).padStart(2, '0'), qTotal: String(n),
+      progress: Math.round(((step - 1) / n) * 100) + '%',
+      score: String(score), maxScore: String(maxScore),
+      scoreWidth: Math.round((score / maxScore) * 100) + '%',
+      tier: T.find((t) => score <= t.max),
+      start: () => this.setState({ step: 1, answers: [] }),
+      back: () => this.setState({ step: Math.max(0, step - 1), answers: answers.slice(0, Math.max(0, idx - 1)) }),
+      restart: () => this.setState({ step: 0, answers: [] })
+    };
+  }
+}
+</script>
+<script src="pirx-runtime.js"></script>
+</body>
+</html>
